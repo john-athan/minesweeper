@@ -21,3 +21,7 @@ jobs:
     # continue-on-error, so an absent lockfile does not fail the job; the run
     # fails only when an actual vulnerability is found (fail-on-vuln, default).
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+    with:
+      # Code scanning is free only on public repos; a private one still scans and
+      # fails on a finding, it just has nowhere to upload the report.
+      upload-sarif: ${{ !github.event.repository.private }}
