@@ -6,6 +6,8 @@ that F-Droid shows live in `fastlane/metadata/android/en-US/changelogs/`.
 
 ## [Unreleased]
 
+## [1.13] - 2026-12-02
+
 ### Changed
 - Android 16 or newer is now required (minSdk 36). Material You dynamic colour is always on, and the fallback palette for older phones is gone.
 - Built on compileSdk 37.1 (the new Compose foundation needs it), Compose BOM 2026.11.01, AGP 9.5.3, Gradle 9.9.2 and Kotlin 2.5.0. targetSdk stays 36.
