@@ -48,7 +48,7 @@ A flag mode toggle above the board swaps tap and long-press: tap flags an unreve
 
 ## Building
 
-It runs on Android 16 or newer (minimum SDK 36); an older phone will not install it. Requirements to build: JDK 21, Android SDK 37 to compile against (the app itself targets 36), Gradle (wrapper included).
+It runs on Android 16 or newer (minimum SDK 36); an older phone will not install it. Requirements to build: JDK 21, Android SDK 37.1 to compile against (the app itself targets 36), Gradle (wrapper included).
 
 ```bash
 git clone https://github.com/john-athan/minesweeper
@@ -68,11 +68,11 @@ Release build (unsigned):
 
 | Layer | Technology |
 |---|---|
-| Language | Kotlin 2.4.21 |
-| UI | Jetpack Compose (BOM 2026.09.00) |
+| Language | Kotlin 2.5.0 |
+| UI | Jetpack Compose (BOM 2026.11.01) |
 | Design system | Material 3 |
 | Dynamic colour | Material You |
-| Build | AGP 9.5.2, Gradle 9.9.1 |
+| Build | AGP 9.5.3, Gradle 9.9.2 |
 | Min SDK | 36 (Android 16) |
 
 All dependencies are Apache 2.0 licensed (AndroidX / Jetpack). No third-party libraries, no trackers, no network calls of any kind.
