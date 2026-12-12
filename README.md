@@ -69,10 +69,10 @@ Release build (unsigned):
 | Layer | Technology |
 |---|---|
 | Language | Kotlin 2.5.0 |
-| UI | Jetpack Compose (BOM 2026.11.01) |
+| UI | Jetpack Compose (BOM 2026.12.00) |
 | Design system | Material 3 |
 | Dynamic colour | Material You |
-| Build | AGP 9.5.3, Gradle 9.9.2 |
+| Build | AGP 9.5.3, Gradle 9.9.3 |
 | Min SDK | 36 (Android 16) |
 
 All dependencies are Apache 2.0 licensed (AndroidX / Jetpack). No third-party libraries, no trackers, no network calls of any kind.
