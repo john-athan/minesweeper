@@ -1,0 +1,2 @@
+Fixed: after a lost game all mines now appear quickly. On Hard the last one used to take about 47 seconds.
+Updated libraries and build tools.

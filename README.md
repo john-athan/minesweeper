@@ -16,7 +16,7 @@ No ads. No permissions. No analytics. No internet. Just the game.
 
 Every other Minesweeper on Android is either a privacy nightmare stuffed with ads and trackers, or a bare-bones port that looks like it was built in 2009. This one is neither.
 
-Built from scratch with Jetpack Compose and Material 3, it looks and feels like a first-party Google app. Material You dynamic colour adapts the entire palette to your wallpaper. Spring physics, ripple flood-fill animations, screen shake on game over.
+Built from scratch with Jetpack Compose and Material 3, it looks and feels like a first-party Google app, in its own deep-space dark theme. Spring physics, ripple flood-fill animations, screen shake on game over.
 
 The three built-in difficulty modes are mechanically distinct, not just bigger grids:
 
@@ -24,7 +24,7 @@ The three built-in difficulty modes are mechanically distinct, not just bigger g
 - **Medium**, 12×12, higher mine density, 5-minute countdown, only your clicked cell is safe at the start
 - **Hard**, 14×14, safe on the tapped cell only, no chord reveal, 3-minute countdown, **fog of war**, revealed cells fade out after 6 seconds and you must hold the mine map in your head
 
-Fog of war is a novel mechanic that doesn't exist in any other Minesweeper app. It turns a memory game into a memory game.
+Fog of war is a novel mechanic that doesn't exist in any other Minesweeper app. It turns a logic game into a memory game.
 
 Past the three presets there is a **Custom** mode: pick a grid anywhere from 5×5 to 20×20, set the mine count, and switch fog of war and safe-start on or off independently. No countdown, chord stays on, custom is about layout, not time pressure.
 
@@ -71,8 +71,7 @@ Release build (unsigned):
 | Language | Kotlin 2.5.0 |
 | UI | Jetpack Compose (BOM 2026.12.00) |
 | Design system | Material 3 |
-| Dynamic colour | Material You |
-| Build | AGP 9.5.3, Gradle 9.9.3 |
+| Build | AGP 9.5.3, Gradle 9.9.4 |
 | Min SDK | 36 (Android 16) |
 
 All dependencies are Apache 2.0 licensed (AndroidX / Jetpack). No third-party libraries, no trackers, no network calls of any kind.

@@ -175,6 +175,22 @@ class GameEngineTest {
     }
 
     @Test
+    fun `after a loss every mine is shown at an even pace`() = runTest {
+        val (g, scope) = engine()
+        g.newGame(Difficulty.HARD)
+        g.reveal(0, 0)
+        val mine = g.cells.first { it.isMine }
+        g.reveal(mine.row, mine.col)
+
+        // 250 ms of pause, then 40 ms per mine. A delay that grows with the
+        // index instead kept the last mine of a Hard board hidden for 47 s.
+        testScheduler.advanceTimeBy(250L + 40L * Difficulty.HARD.mines)
+        testScheduler.runCurrent()
+        assertEquals(Difficulty.HARD.mines, g.cells.count { it.isMine && it.isRevealed })
+        scope.cancel()
+    }
+
+    @Test
     fun `a flagged cell cannot be revealed and moves the counter`() = runTest {
         val (g, scope) = engine()
         g.newGame(Difficulty.EASY)

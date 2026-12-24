@@ -246,9 +246,8 @@ class GameEngine(private val scope: CoroutineScope) {
             delay(250)
             if (generation != gen) return@launch
             val hiddenMines = cells.filter { it.isMine && !it.isExploded }
-            hiddenMines.forEachIndexed { i, mc ->
-                if (generation != gen) return@launch
-                delay(40L * i)
+            for (mc in hiddenMines) {
+                delay(40)
                 if (generation != gen) return@launch
                 updateCell(mc.row, mc.col) { it.copy(isRevealed = true) }
             }

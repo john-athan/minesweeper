@@ -6,6 +6,12 @@ that F-Droid shows live in `fastlane/metadata/android/en-US/changelogs/`.
 
 ## [Unreleased]
 
+### Fixed
+- After a lost game the remaining mines appear one after another at an even pace. The pause grew with every mine, so the last one on Hard took about 47 seconds.
+
+### Changed
+- Built on Compose BOM 2026.12.00, core-ktx 1.20.0 and Gradle 9.9.4
+
 ## [1.13] - 2026-12-02
 
 ### Changed
