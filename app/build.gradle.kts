@@ -12,8 +12,8 @@ android {
         // One supported release, the current one: no version guards in the source.
         minSdk         = 36
         targetSdk      = 36
-        versionCode    = 14
-        versionName    = "1.13"
+        versionCode    = 15
+        versionName    = "1.14"
     }
 
     buildTypes {
