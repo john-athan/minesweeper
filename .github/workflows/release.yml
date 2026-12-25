@@ -4,11 +4,11 @@ name: Release
 # Gradle wrapper from the repo, and prints its checksum, so a drifting build
 # environment shows up here before it shows up in an F-Droid build.
 #
-# Whether the APK is also signed here is the upstream_signing var of this
-# project in oss-kit's fleet.json. Without it there is no signing step: F-Droid
-# builds from the tag and signs with its own key (its metadata has no Binaries
-# line and no AllowedAPKSigningKeys), and a self-signed APK attached here would
-# only create a second identity for the app.
+# Whether the APK is also signed here is read from the repo. There is no signing
+# step while the app is private and untagged, nor when fdroid-submission/ has a
+# recipe without AllowedAPKSigningKeys: F-Droid then builds from the tag and
+# signs with its own key, and a self-signed APK attached here would only create
+# a second identity for the app.
 
 on:
   push:
