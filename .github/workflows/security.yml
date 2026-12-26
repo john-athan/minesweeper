@@ -10,18 +10,27 @@ on:
     - cron: "17 3 * * 0"
 
 permissions:
-  # Required by the reusable workflow to upload SARIF to code scanning.
-  actions: read
   contents: read
-  security-events: write
 
 jobs:
   osv-scan:
-    # Google's recommended reusable workflow. The scan step is
-    # continue-on-error, so an absent lockfile does not fail the job; the run
-    # fails only when an actual vulnerability is found (fail-on-vuln, default).
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
-    with:
-      # Code scanning is free only on public repos; a private one still scans and
-      # fails on a finding, it just has nowhere to upload the report.
-      upload-sarif: ${{ !github.event.repository.private }}
+    name: Known vulnerabilities in what the APK ships
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The runner image's Temurin of the major .java-version names, its Android SDK (ANDROID_HOME, licences
+      # accepted) and the repository's own Gradle wrapper: nothing here needs an action. The wrapper's jar is
+      # compared with the checksum Gradle publishes for it before it runs.
+      - name: JDK from the image, and a genuine Gradle wrapper
+        run: |
+          set -euo pipefail
+          home="JAVA_HOME_$(cat .java-version)_X64"
+          echo "JAVA_HOME=${!home:?the runner image has no such JDK}" >> "$GITHUB_ENV"
+          v=$(sed -n 's/^distributionUrl=.*gradle-\([0-9.]*\)-bin\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
+          sum=$(curl -fsSL "https://services.gradle.org/distributions/gradle-$v-wrapper.jar.sha256")
+          echo "$sum  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+
+      - name: Ask OSV about the release classpath
+        run: python3 .github/osv.py

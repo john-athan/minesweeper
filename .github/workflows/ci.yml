@@ -16,22 +16,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The project pins jvmToolchain(21) and sourceCompatibility 21, and AGP 9
-      # runs on JDK 17+. JDK 21 satisfies both, so nothing has to be provisioned.
-      - name: Set up JDK 21
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version-file: .java-version
-
-      # Provides the Android SDK (ANDROID_HOME) and accepts licenses so AGP can
-      # resolve the compileSdk platform and build-tools. Required: setup-gradle
-      # does not supply the Android SDK.
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      # The runner image's Temurin of the major .java-version names, its Android SDK (ANDROID_HOME, licences
+      # accepted) and the repository's own Gradle wrapper: nothing here needs an action. The wrapper's jar is
+      # compared with the checksum Gradle publishes for it before it runs.
+      - name: JDK from the image, and a genuine Gradle wrapper
+        run: |
+          set -euo pipefail
+          home="JAVA_HOME_$(cat .java-version)_X64"
+          echo "JAVA_HOME=${!home:?the runner image has no such JDK}" >> "$GITHUB_ENV"
+          v=$(sed -n 's/^distributionUrl=.*gradle-\([0-9.]*\)-bin\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
+          sum=$(curl -fsSL "https://services.gradle.org/distributions/gradle-$v-wrapper.jar.sha256")
+          echo "$sum  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
       - name: Run the project's own checks
         run: tools/validate.sh --stacktrace
